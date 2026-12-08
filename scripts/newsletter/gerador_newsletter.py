@@ -264,10 +264,10 @@ def selecionar_e_analisar(noticias: list[Noticia], categoria: str, categoria_lab
     )
     resposta = model.generate_content(prompt)
     try:
-        return json.loads(resposta.text)
+        return json.loads(resposta.text, strict=False)
     except json.JSONDecodeError:
         texto = re.sub(r"^```(?:json)?|```$", "", resposta.text.strip(), flags=re.MULTILINE).strip()
-        return json.loads(texto)
+        return json.loads(texto, strict=False)
 
 
 # ---------------------------------------------------------------------------
